@@ -49,6 +49,8 @@ export type CaseStudy = {
   context: string;
   title: string;
   outcome: string;
+  /** Headline figures for the chapter, taken from the outcome. */
+  figures?: { n: string; d: string }[];
   flowLabel: string;
   flow: string[];
   rows: { label: string; text: string }[];
@@ -59,6 +61,10 @@ export const caseStudies: CaseStudy[] = [
     id: 'credit-policy-redesign',
     context: 'US small-business lending · Credit policy',
     title: 'More approvals, lower losses',
+    figures: [
+      { n: '+3 pp', d: 'post-bureau eligibility' },
+      { n: '−200 bps', d: 'portfolio vintage loss rate' },
+    ],
     outcome: 'Post-bureau eligibility up 3 pp and more loans booked, while the portfolio’s vintage loss rate fell 200 bps.',
     flowLabel: 'How the new strategy was tested',
     flow: ['Swap-set analysis against the incumbent strategy', 'Gross credit loss under balance control', 'Risk grades assigned'],
@@ -85,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'open-banking-underwriting',
     context: 'Business lending · UK and US',
     title: 'Open Banking underwriting',
+    figures: [{ n: '82%', d: 'straight-through rate on US applications' }],
     outcome: 'Launched in the UK and US. US applications are decisioned at an 82% straight-through rate.',
     flowLabel: 'From design to production',
     flow: ['Rules designed on bank-transaction data', 'Second-line, model risk, legal and compliance review', 'Launched in the UK and US'],
@@ -111,6 +118,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'multi-horizon-default',
     context: 'Bank-based underwriting · Portfolio risk',
     title: 'Multi-horizon default definition',
+    figures: [{ n: '−250 bps', d: 'vintage loss rate in bank-based underwriting' }],
     outcome: 'Vintage loss rate in bank-based underwriting down 250 bps against the prior definition.',
     flowLabel: 'Loan performance read at several points, not one',
     flow: ['Early read', 'Mid-term reads', 'Twelve-month read'],

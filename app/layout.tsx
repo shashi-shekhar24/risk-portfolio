@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { IBM_Plex_Sans, Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { site } from '@/content/site';
 import './globals.css';
@@ -11,17 +11,18 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+// Grotesk display face for the billboard name, chapter titles and figures.
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-ibm-plex-mono',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#F8F9FB',
+  themeColor: '#121110',
 };
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Data Scientist, Global Credit Risk',
+  jobTitle: 'Data Scientist, Global Credit Risk Strategy',
   description: site.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'IIIT Guwahati' },
@@ -73,7 +74,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en-GB" className={`${ibmPlexSans.variable} ${archivo.variable}`}>
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="font-sans bg-bg text-ink antialiased">
+      <body className="font-sans bg-night text-paper antialiased">
         {children}
         <Analytics />
       </body>

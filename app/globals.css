@@ -3,20 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg:          #F8F9FB;
-    --bg-alt:      #F1F3F7;
-    --surface:     #FFFFFF;
-    --ink:         #0F172A;
-    --ink-2:       #334155;
-    --ink-3:       #526079;
-    --border:      #E2E8F0;
-    --border-soft: rgba(15,23,42,0.06);
-    --accent:      #4F46E5;
-    --accent-dim:  rgba(79,70,229,0.08);
-    --accent-mid:  rgba(79,70,229,0.18);
-  }
-
   html {
     scroll-behavior: smooth;
     font-size: 16px;
@@ -24,56 +10,43 @@
   }
 
   body {
-    background: var(--bg);
-    color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: #e8572a;
+    color: #141311;
   }
 
+  /* currentColor keeps focus visible on dark, warm-white and coloured chapters alike. */
   *:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .rule {
-    border: none;
-    border-top: 1px solid var(--border);
-  }
-
-  .timeline-line::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--border);
-  }
-
-  /* Indigo top-border accent on cards on hover */
-  .card-accent::before {
-    content: '';
-    position: absolute;
-    inset-x: 0;
-    top: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-  .card-accent:hover::before {
-    opacity: 1;
-  }
+/* Section reveals. Content is visible by default; it is only hidden once the script has
+   confirmed it can reveal it again, so nothing stays invisible if JavaScript fails. */
+.reveal-on [data-reveal] {
+  transition:
+    opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-on [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reveal-on [data-reveal],
+  .reveal-on [data-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
