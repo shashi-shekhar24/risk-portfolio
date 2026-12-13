@@ -1,5 +1,5 @@
 import TrackedLink from '@/app/components/TrackedLink';
-import Reveal from '@/app/components/Reveal';
+import Story from '@/app/components/Story';
 import { ANALYTICS_EVENTS as EV } from '@/utils/analytics';
 import {
   site,
@@ -10,6 +10,7 @@ import {
   experience,
   education,
   recommendations,
+  imageCredits,
   type CaseStudy,
 } from '@/content/site';
 
@@ -19,7 +20,7 @@ const display = 'font-display tracking-[-0.03em]';
 const sectionHeading = `${display} font-bold leading-[0.95] text-[clamp(2rem,10vw,5rem)] lg:text-[clamp(2.4rem,6vw,5rem)]`;
 const anchor = 'scroll-mt-28 md:scroll-mt-16';
 
-// Each case-study chapter gets its own muted colour field.
+// Each case study's detail panel gets its own muted colour field.
 const chapterColours = ['bg-ch1', 'bg-ch2', 'bg-ch3', 'bg-ch4', 'bg-ch5'];
 
 const navLinks = [
@@ -33,7 +34,7 @@ function Nav() {
   const pill =
     'inline-flex items-center h-9 px-4 rounded-full border border-paper/25 text-[0.82rem] font-medium text-paper hover:border-paper hover:bg-paper hover:text-night transition-colors duration-200';
   return (
-    <header className="sticky top-0 z-50 bg-night/95 backdrop-blur border-b border-paper/10">
+    <header className="sticky top-0 z-50 bg-night/90 backdrop-blur border-b border-paper/10">
       <div className={`${wrap} grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-3 h-16`}>
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-2" role="list">
@@ -96,46 +97,57 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-h" className="bg-night text-paper">
-      <div className={`${wrap} pt-10 md:pt-14`}>
-        <p className="text-[0.95rem] leading-[1.5] text-paperMuted max-w-[46ch]">{hero.status}</p>
-
-        {/* Name and positioning sit side by side on desktop so the figures stay in the first viewport. */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 mt-6 md:mt-8">
+    <section id="top" aria-labelledby="hero-h" className="bg-night text-paper overflow-hidden">
+      <div className={`${wrap} pt-10 md:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 lg:items-end`}>
+        <div className="lg:col-span-7">
+          <p className="text-[0.95rem] leading-[1.5] text-paperMuted max-w-[46ch]">{hero.status}</p>
           <h1
             id="hero-h"
-            className={`${display} font-extrabold leading-[0.86] text-[clamp(3.5rem,14vw,9rem)] lg:col-span-7 self-start`}
+            data-split
+            className={`${display} font-extrabold leading-[0.86] text-[clamp(3.5rem,14vw,9rem)] mt-6 md:mt-8`}
           >
-            Shashi
+            <span className="split-mask">
+              <span className="split-word">Shashi</span>
+            </span>
             <br />
-            Shekhar
+            <span className="split-mask">
+              <span className="split-word">Shekhar</span>
+            </span>
           </h1>
-          <div className="lg:col-span-5 lg:self-end">
-            <p className="text-[clamp(1.2rem,1.7vw,1.45rem)] leading-[1.38] font-medium text-paper max-w-[34ch]">
-              {hero.headline}
-            </p>
-            <p className="mt-4 text-[1rem] leading-[1.65] text-paperMuted max-w-[58ch]">{hero.sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <TrackedLink
-                href={site.calendly}
-                event={EV.CALENDLY_CLICKED}
-                external
-                className="inline-flex items-center h-12 px-6 rounded-full bg-signal text-ink text-[0.95rem] font-semibold hover:bg-paper transition-colors duration-200"
-              >
-                Book a 30-minute call
-              </TrackedLink>
-              <a
-                href="#work"
-                className="inline-flex items-center h-12 px-6 rounded-full border border-paper/30 text-paper text-[0.95rem] font-medium hover:border-paper transition-colors duration-200"
-              >
-                Read the work
-              </a>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <TrackedLink
+              href={site.calendly}
+              event={EV.CALENDLY_CLICKED}
+              external
+              className="inline-flex items-center h-12 px-6 rounded-full bg-signal text-ink text-[0.95rem] font-semibold hover:bg-paper transition-colors duration-200"
+            >
+              Book a 30-minute call
+            </TrackedLink>
+            <a
+              href="#work"
+              className="inline-flex items-center h-12 px-6 rounded-full border border-paper/30 text-paper text-[0.95rem] font-medium hover:border-paper transition-colors duration-200"
+            >
+              Read the work
+            </a>
+          </div>
+        </div>
+        <div className="lg:col-span-5 lg:justify-self-end w-[48vw] max-w-[230px] sm:max-w-[280px] lg:w-full lg:max-w-[400px]">
+          <div data-parallax="-0.06">
+            <img
+              src="/images/shashi-760.jpg"
+              srcSet="/images/shashi-420.jpg 420w, /images/shashi-760.jpg 760w"
+              sizes="(min-width: 1024px) 400px, 48vw"
+              width={760}
+              height={760}
+              alt="Portrait of Shashi Shekhar"
+              fetchPriority="high"
+              className="block w-full aspect-square object-cover"
+            />
           </div>
         </div>
       </div>
 
-      {/* The work's outcomes are the page's imagery: four real figures at billboard scale. */}
+      {/* The outcomes, at billboard scale, close the opening frame. */}
       <dl className="mt-10 md:mt-14 border-t border-paper/15">
         <div className={`${wrap} grid grid-cols-2 lg:grid-cols-4`}>
           {hero.proof.map((p, i) => (
@@ -146,13 +158,33 @@ function Hero() {
               } ${i > 0 ? 'lg:pl-8 lg:border-l lg:border-paper/15' : ''} ${i > 1 ? 'border-t lg:border-t-0 border-paper/15' : ''}`}
             >
               <dt className="mt-3 text-[0.85rem] md:text-[0.95rem] leading-[1.45] text-paperMuted max-w-[24ch]">{p.d}</dt>
-              <dd className={`${display} font-bold leading-none text-[clamp(1.55rem,7.6vw,4rem)] lg:text-[clamp(2.4rem,3.5vw,3.5rem)] text-paper whitespace-nowrap`}>
+              <dd
+                className={`${display} font-bold leading-none text-[clamp(1.55rem,7.6vw,4rem)] lg:text-[clamp(2.4rem,3.5vw,3.5rem)] text-paper whitespace-nowrap`}
+              >
                 {p.n}
               </dd>
             </div>
           ))}
         </div>
       </dl>
+    </section>
+  );
+}
+
+/** The positioning sentence, read at scroll pace. */
+function Statement() {
+  return (
+    <section aria-label="What I do" className="bg-night text-paper border-t border-paper/10">
+      <div className={`${wrap} py-24 md:py-40`}>
+        <p data-words className={`${display} font-semibold leading-[1.08] text-[clamp(1.9rem,4.6vw,4.2rem)] max-w-[22ch]`}>
+          {hero.headline}
+        </p>
+        <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-x-10">
+          <p className="lg:col-start-6 lg:col-span-7 text-[1.05rem] md:text-[1.12rem] leading-[1.7] text-paperMuted max-w-[60ch]" data-reveal>
+            {hero.sub}
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -177,47 +209,58 @@ function Hiring() {
   );
 }
 
+/** One case study: a photograph that holds while its title rises, then the detail panel slides over it. */
 function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) {
   return (
-    <article id={cs.id} aria-labelledby={`${cs.id}-h`} className={`${chapterColours[(n - 1) % chapterColours.length]} text-ink ${anchor}`}>
-      <div className={`${wrap} py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10`}>
-        <header className="lg:col-span-5" data-reveal>
-          <p className="text-[0.9rem] font-medium text-inkSoft">
-            {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
-          </p>
-          <h3 id={`${cs.id}-h`} className={`${display} font-bold leading-[0.98] text-[clamp(2.2rem,4.4vw,3.9rem)] mt-4`}>
-            {cs.title}
-          </h3>
-          {cs.figures && (
-            <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-7">
-              {cs.figures.map(f => (
-                <div key={f.n} className="flex flex-col-reverse">
-                  <dt className="mt-2 text-[0.9rem] leading-[1.4] text-inkSoft max-w-[20ch]">{f.d}</dt>
-                  <dd className={`${display} font-bold leading-none text-[clamp(2.6rem,5vw,4.3rem)] whitespace-nowrap`}>{f.n}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {/* Chapters with headline figures already state the outcome; the summary would only repeat it. */}
-          {!cs.figures && <p className="mt-9 text-[1.08rem] leading-[1.55] font-medium max-w-[40ch]">{cs.outcome}</p>}
-        </header>
+    <article id={cs.id} aria-labelledby={`${cs.id}-h`} className={anchor}>
+      <div data-scene className="relative h-[135svh] md:h-[175svh]">
+        <div data-scene-sticky className="sticky top-0 h-[100svh] overflow-hidden bg-night">
+          <img
+            data-scene-media
+            src={`${cs.image.base}-1200.jpg`}
+            srcSet={`${cs.image.base}-1200.jpg 1200w, ${cs.image.base}-2400.jpg 2400w`}
+            sizes="100vw"
+            width={2400}
+            height={1500}
+            alt={cs.image.alt}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          {/* A scrim from the bottom keeps the chapter title readable over any photograph. */}
+          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/5 opacity-85" />
+          <div data-scene-copy className={`${wrap} absolute inset-x-0 bottom-0 pb-12 md:pb-20 text-paper`}>
+            <p className="text-[0.92rem] font-medium text-paper/80">
+              {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
+            </p>
+            <h3 id={`${cs.id}-h`} className={`${display} font-bold leading-[0.95] text-[clamp(2.4rem,6vw,5.6rem)] mt-4 max-w-[14ch]`}>
+              {cs.title}
+            </h3>
+            {cs.figures ? (
+              <dl className="mt-8 md:mt-10 flex flex-wrap gap-x-12 gap-y-6">
+                {cs.figures.map(f => (
+                  <div key={f.n} className="flex flex-col-reverse">
+                    <dt className="mt-2 text-[0.92rem] leading-[1.4] text-paper/80 max-w-[22ch]">{f.d}</dt>
+                    <dd className={`${display} font-bold leading-none text-[clamp(2.5rem,5vw,4.4rem)] whitespace-nowrap`}>{f.n}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="mt-7 text-[1.1rem] md:text-[1.25rem] leading-[1.5] font-medium text-paper max-w-[44ch]">{cs.outcome}</p>
+            )}
+          </div>
+        </div>
+      </div>
 
-        <div className="lg:col-start-7 lg:col-span-6" data-reveal style={{ ['--reveal-delay' as string]: '90ms' }}>
-          <dl className="border-t border-ink/25">
-            {cs.rows.map(r => (
-              <div key={r.label} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-5 border-b border-ink/25">
-                <dt className="text-[0.98rem] font-semibold">{r.label}</dt>
-                <dd className="text-[1rem] leading-[1.7] text-inkSoft">{r.text}</dd>
-              </div>
-            ))}
-          </dl>
-          <figure className="mt-9">
+      <div className={`${chapterColours[(n - 1) % chapterColours.length]} text-ink relative z-10`}>
+        <div className={`${wrap} py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10`}>
+          <figure className="lg:col-span-4 order-2 lg:order-1" data-reveal>
             <figcaption className="text-[0.98rem] font-semibold mb-4">{cs.flowLabel}</figcaption>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-4" role="list">
+            <ol className="space-y-4" role="list">
               {cs.flow.map((s, i) => (
                 <li
                   key={s}
-                  className={`border-t-2 pt-3 text-[0.95rem] leading-[1.45] ${
+                  className={`border-t-2 pt-3 text-[0.98rem] leading-[1.45] ${
                     i === cs.flow.length - 1 ? 'border-ink font-semibold text-ink' : 'border-ink/35 text-inkSoft'
                   }`}
                 >
@@ -227,6 +270,14 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
               ))}
             </ol>
           </figure>
+          <dl className="lg:col-start-6 lg:col-span-7 order-1 lg:order-2 border-t border-ink/25" data-reveal>
+            {cs.rows.map(r => (
+              <div key={r.label} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-5 border-b border-ink/25">
+                <dt className="text-[0.98rem] font-semibold">{r.label}</dt>
+                <dd className="text-[1rem] leading-[1.7] text-inkSoft">{r.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </article>
@@ -276,39 +327,43 @@ function Approach() {
 }
 
 function Experience() {
+  const entries = [
+    ...experience.map(r => ({ key: r.company, period: r.period, title: r.title, org: `${r.company}, ${r.place}`, lines: r.lines })),
+    { key: 'education', period: education.year, title: education.degree, org: education.school, lines: [] as string[] },
+  ];
   return (
     <section id="experience" aria-labelledby="exp-h" className={`bg-night text-paper ${anchor}`}>
       <div className={`${wrap} py-16 md:py-28`}>
         <h2 id="exp-h" className={sectionHeading} data-reveal>
           Experience
         </h2>
-        <ol className="mt-12 md:mt-16 border-t border-paper/15" role="list">
-          {experience.map(r => (
-            <li key={r.company} className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 py-9 border-b border-paper/15" data-reveal>
-              <p className="lg:col-span-3 text-[0.95rem] text-paperMuted lg:pt-2">{r.period}</p>
+        {/* The rule on the left fills as the reader moves through the roles. */}
+        <div data-timeline className="relative mt-12 md:mt-16 pl-7 md:pl-10">
+          <div aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-px bg-paper/15">
+            <div data-timeline-fill className="h-full w-full origin-top bg-signal" />
+          </div>
+          <ol role="list">
+          {entries.map(r => (
+            <li key={r.key} className="relative grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 pb-12 md:pb-14 last:pb-0" data-reveal>
+              <span aria-hidden="true" className="absolute -left-7 md:-left-10 top-[0.55rem] -translate-x-1/2 h-2.5 w-2.5 rounded-full bg-paper" />
+              <p className="lg:col-span-3 text-[0.95rem] text-paperMuted lg:pt-1.5">{r.period}</p>
               <div className="lg:col-span-9">
                 <h3 className={`${display} font-bold leading-[1.1] text-[clamp(1.35rem,2.2vw,1.85rem)]`}>{r.title}</h3>
-                <p className="mt-1 text-[1rem] text-paperMuted">
-                  {r.company}, {r.place}
-                </p>
-                <ul className="mt-4 space-y-2 max-w-[72ch]" role="list">
-                  {r.lines.map(l => (
-                    <li key={l} className="text-[1rem] leading-[1.65] text-paper/85">
-                      {l}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-1 text-[1rem] text-paperMuted">{r.org}</p>
+                {r.lines.length > 0 && (
+                  <ul className="mt-4 space-y-2 max-w-[72ch]" role="list">
+                    {r.lines.map(l => (
+                      <li key={l} className="text-[1rem] leading-[1.65] text-paper/85">
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}
-          <li className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 py-9 border-b border-paper/15" data-reveal>
-            <p className="lg:col-span-3 text-[0.95rem] text-paperMuted lg:pt-2">{education.year}</p>
-            <div className="lg:col-span-9">
-              <h3 className={`${display} font-bold leading-[1.1] text-[clamp(1.35rem,2.2vw,1.85rem)]`}>{education.degree}</h3>
-              <p className="mt-1 text-[1rem] text-paperMuted">{education.school}</p>
-            </div>
-          </li>
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -323,12 +378,7 @@ function Recommendations() {
         </h2>
         <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-14">
           {recommendations.map((r, i) => (
-            <figure
-              key={r.name}
-              className="flex flex-col border-t-2 border-ink pt-7"
-              data-reveal
-              style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}
-            >
+            <figure key={r.name} className="flex flex-col border-t-2 border-ink pt-7" data-reveal data-reveal-delay={i * 0.12}>
               <blockquote className="space-y-4 flex-1">
                 {r.paragraphs.map(t => (
                   <p key={t} className="text-[1.1rem] md:text-[1.18rem] leading-[1.65] text-ink">
@@ -391,7 +441,7 @@ function Contact() {
             Book a 30-minute call
           </TrackedLink>
         </div>
-        <ul className="lg:col-start-9 lg:col-span-4 self-end border-t border-ink/30" role="list" data-reveal>
+        <ul className="lg:col-start-9 lg:col-span-4 self-end border-t border-ink/30" role="list" data-reveal data-reveal-delay={0.1}>
           {rows.map(r => (
             <li key={r.k} className="border-b border-ink/30">
               <TrackedLink
@@ -415,6 +465,32 @@ function Contact() {
   );
 }
 
+function Footer() {
+  return (
+    <footer className="bg-night text-paperMuted">
+      <div className={`${wrap} py-10 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 text-[0.88rem]`}>
+        <div className="lg:col-span-4">
+          <p className="text-paper">© 2026 {site.name}</p>
+          <p>{site.role}</p>
+        </div>
+        <div className="lg:col-span-8">
+          <p className="text-paper mb-2">Photographs</p>
+          <ul className="space-y-1" role="list">
+            {imageCredits.map(c => (
+              <li key={c.page}>
+                <a href={c.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-paper/30 hover:text-paper">
+                  {c.title.replace(/\.(jpe?g|png)$/i, '')}
+                </a>{' '}
+                by {c.artist}, {c.license}. Cropped and colour-graded.
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export default function Page() {
   return (
     <>
@@ -427,6 +503,7 @@ export default function Page() {
       <Nav />
       <main id="main-content">
         <Hero />
+        <Statement />
         <Hiring />
         <Work />
         <Approach />
@@ -434,13 +511,8 @@ export default function Page() {
         <Recommendations />
         <Contact />
       </main>
-      <footer className="bg-night text-paperMuted">
-        <div className={`${wrap} py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.88rem]`}>
-          <p>© 2026 {site.name}</p>
-          <p>{site.role}</p>
-        </div>
-      </footer>
-      <Reveal />
+      <Footer />
+      <Story />
     </>
   );
 }

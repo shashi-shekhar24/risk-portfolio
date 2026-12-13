@@ -28,25 +28,31 @@
   }
 }
 
-/* Section reveals. Content is visible by default; it is only hidden once the script has
-   confirmed it can reveal it again, so nothing stays invisible if JavaScript fails. */
-.reveal-on [data-reveal] {
-  transition:
-    opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+/* Name reveal: each word sits in its own mask. */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
 }
-.reveal-on [data-reveal]:not(.is-in) {
-  opacity: 0;
-  transform: translateY(16px);
+.split-word {
+  display: inline-block;
+}
+/* Hold the name's words down until the motion script starts (a head script adds .js-motion and
+   removes it again after 2.5s if the script never arrives, so the name can never stay hidden). */
+.js-motion:not(.story-on) [data-split] .split-word {
+  transform: translateY(105%);
+}
+
+/* Chapter scenes: the photo holds with CSS sticky while the chapter is scrolled through. */
+[data-scene-media] {
+  transform-origin: 50% 60%;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal-on [data-reveal],
-  .reveal-on [data-reveal]:not(.is-in) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  /* No holds: each chapter photo becomes an ordinary section. */
+  [data-scene] { height: auto !important; }
+  [data-scene-sticky] { position: relative !important; height: 85svh !important; }
 }
