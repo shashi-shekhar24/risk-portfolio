@@ -229,7 +229,7 @@ export const experience = [
       'Led a team of 5 data scientists across credit, scorecard and collection strategy.',
       'Built application, behaviour and propensity scorecards: approval rate up 10 pp and non-performing assets down 50 bps.',
       'Built the collections early-warning system, raising collection efficiency 30%, and developed cross-sell and partnership credit strategies with IFRS 9 loss forecasting.',
-      'Developed a reject-inference PD model: KS up 15 pp, with business growth of 20 million.',
+      'Developed a reject-inference PD model: KS up 15 pp, with business growth of $20 million.',
     ],
   },
   {
@@ -238,7 +238,7 @@ export const experience = [
     company: 'Jodo',
     place: 'Bengaluru',
     lines: [
-      'Built the company’s first in-house credit risk model from zero: underwriting 40% faster, and 50+ million in added disbursement from a newly identified customer segment. Managed 2 interns.',
+      'Built the company’s first in-house credit risk model from zero: underwriting 40% faster, and INR 50+ million in added disbursement from a newly identified customer segment. Managed 2 interns.',
       'Built the AWS data warehouse pipeline, cutting data turnaround 40× and automating 80% of ad-hoc reporting.',
     ],
   },

@@ -18,7 +18,7 @@ and Context / Diagnosis / Intervention / Outcome.
 | CLTV: chain-ladder curves, NPV and ROI per account, cut-offs and pricing | Method only; no horizon, curve count, margin inputs or returns |
 | Decision engine: internal PD models plus bureau scores, three paths | Structure only; no model names, counts or cutoffs |
 | Liquiloans approval +10 pp, NPA −50 bps, collection efficiency +30%, reject-inference KS +15 pp; Jodo 40%, 40×, 80%; Accelera 30%, 10%, 20% | Changes only, no baselines |
-| Liquiloans business growth of 20 million; Jodo 50+ million added disbursement | Former employers, no NDA signed; published at the owner's choice |
+| Liquiloans business growth of $20 million; Jodo INR 50+ million added disbursement | Former employers, no NDA signed; published at the owner's choice |
 | PayPal: portfolio-KPI dashboard driven by 23 AI agents, leadership chatbot | Tooling description; no data, metrics or system names |
 | LinkedIn recommendations from Neeket Agarwal and Russi Chatterjee | Public on LinkedIn, quoted word for word |
 | Team sizes and dates of employment | Personal career facts |
