@@ -61,7 +61,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     id: 'credit-policy-redesign',
-    image: { base: '/images/ch1', alt: 'Small shops along a main street in a US town' },
+    image: { base: '/images/ch1', alt: 'A row of small shops lit up at dusk' },
     context: 'US small-business lending · Credit policy',
     title: 'More approvals, lower losses',
     figures: [
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'open-banking-underwriting',
-    image: { base: '/images/ch2', alt: 'The City of London across the Thames at dusk' },
+    image: { base: '/images/ch2', alt: 'Canary Wharf, London, across the Thames at night' },
     context: 'Business lending · UK and US',
     title: 'Open Banking underwriting',
     figures: [{ n: '82%', d: 'straight-through rate on US applications' }],
@@ -120,7 +120,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'multi-horizon-default',
-    image: { base: '/images/ch3', alt: 'Motorway light trails running to the horizon' },
+    image: { base: '/images/ch3', alt: 'Lower Manhattan at blue hour from Brooklyn' },
     context: 'Bank-based underwriting · Portfolio risk',
     title: 'Multi-horizon default definition',
     figures: [{ n: '−250 bps', d: 'vintage loss rate in bank-based underwriting' }],
@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'cltv-framework',
-    image: { base: '/images/ch4', alt: 'The counter of an old general store' },
+    image: { base: '/images/ch4', alt: 'The New York Stock Exchange from Wall Street' },
     context: 'Business lending · Portfolio economics',
     title: 'What each account is worth over its life',
     outcome: 'NPV and return per account by score band and customer type, used to set cut-offs and guide pricing.',
@@ -181,7 +181,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'underwriting-decision-engine',
-    image: { base: '/images/ch5', alt: 'Railway tracks dividing at a junction' },
+    image: { base: '/images/ch5', alt: 'Close-up of a circuit board' },
     context: 'Bank-based underwriting · Decision engine',
     title: 'Underwriting decision engine',
     outcome: 'One engine in place of overlapping legacy rules, with every path resolving to price and credit line.',
@@ -299,11 +299,11 @@ export const education = {
   year: '2019',
 };
 
-/** Open-licence photographs from Wikimedia Commons, colour-graded and cropped for the site. */
+/** Open-licence photographs from Wikimedia Commons (Featured and Quality pictures), cropped for the site. */
 export const imageCredits = [
-  { title: 'Sylvan Theater Building, Sylva, NC (32764630908).jpg', artist: 'Warren LeMay from Cincinnati, OH, United States', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Sylvan_Theater_Building,_Sylva,_NC_(32764630908).jpg' },
-  { title: 'London Skyline - 8465260553.jpg', artist: 'Donnchadh H', license: 'CC BY 2.0', page: 'https://commons.wikimedia.org/wiki/File:London_Skyline_-_8465260553.jpg' },
-  { title: 'A5 with Frankfurt airport on the horizon - Autobahn A5 mit Flughafen Frankfurt am Horizont - 02.jpg', artist: 'Norbert Nagel', license: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:A5_with_Frankfurt_airport_on_the_horizon_-_Autobahn_A5_mit_Flughafen_Frankfurt_am_Horizont_-_02.jpg' },
-  { title: 'Adams Corner - General Store 2.jpg', artist: 'Wolfgang Sauber', license: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:Adams_Corner_-_General_Store_2.jpg' },
-  { title: 'Bukit Mertajam Junction 4.jpg', artist: 'Slleong', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bukit_Mertajam_Junction_4.jpg' },
+  { title: 'Münster, Prinzipalmarkt -- 2014 -- 4516-20-2.jpg', artist: 'Dietmar Rabich', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Prinzipalmarkt_--_2014_--_4516-20-2.jpg' },
+  { title: 'Canary Wharf from Limehouse London June 2016 HDR.jpg', artist: 'King of Hearts', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Canary_Wharf_from_Limehouse_London_June_2016_HDR.jpg' },
+  { title: '2024-11-17-Lower Manhattan-0593.jpg', artist: 'Superbass', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:2024-11-17-Lower_Manhattan-0593.jpg' },
+  { title: 'New York Stock Exchange August 2017 02.jpg', artist: 'Arild Vågen', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_August_2017_02.jpg' },
+  { title: 'Western Digital WD93044A PCB top view.jpg', artist: 'Mister rf', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Western_Digital_WD93044A_PCB_top_view.jpg' },
 ];

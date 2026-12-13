@@ -131,12 +131,12 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div className="lg:col-span-5 lg:justify-self-end w-[48vw] max-w-[230px] sm:max-w-[280px] lg:w-full lg:max-w-[400px]">
+        <div className="lg:col-span-5 justify-self-end w-[64vw] max-w-[300px] sm:max-w-[340px] lg:w-full lg:max-w-[480px] lg:-mb-10">
           <div data-parallax="-0.06">
             <img
               src="/images/shashi-760.jpg"
               srcSet="/images/shashi-420.jpg 420w, /images/shashi-760.jpg 760w"
-              sizes="(min-width: 1024px) 400px, 48vw"
+              sizes="(min-width: 1024px) 480px, 64vw"
               width={760}
               height={760}
               alt="Portrait of Shashi Shekhar"
@@ -217,18 +217,18 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
         <div data-scene-sticky className="sticky top-0 h-[100svh] overflow-hidden bg-night">
           <img
             data-scene-media
-            src={`${cs.image.base}-1200.jpg`}
-            srcSet={`${cs.image.base}-1200.jpg 1200w, ${cs.image.base}-2400.jpg 2400w`}
+            src={`${cs.image.base}-1600.jpg`}
+            srcSet={`${cs.image.base}-1600.jpg 1600w, ${cs.image.base}-2880.jpg 2880w`}
             sizes="100vw"
-            width={2400}
-            height={1500}
+            width={2880}
+            height={1800}
             alt={cs.image.alt}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
           {/* A scrim from the bottom keeps the chapter title readable over any photograph. */}
-          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/5 opacity-85" />
+          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,17,16,0.92)_0%,rgba(18,17,16,0.55)_32%,rgba(18,17,16,0)_62%),linear-gradient(to_right,rgba(18,17,16,0.55)_0%,rgba(18,17,16,0)_55%)]" />
           <div data-scene-copy className={`${wrap} absolute inset-x-0 bottom-0 pb-12 md:pb-20 text-paper`}>
             <p className="text-[0.92rem] font-medium text-paper/80">
               {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
@@ -481,7 +481,7 @@ function Footer() {
                 <a href={c.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-paper/30 hover:text-paper">
                   {c.title.replace(/\.(jpe?g|png)$/i, '')}
                 </a>{' '}
-                by {c.artist}, {c.license}. Cropped and colour-graded.
+                by {c.artist}, {c.license}. Cropped.
               </li>
             ))}
           </ul>
