@@ -1,9 +1,5 @@
-%-----------------------------------------------------------------------
-% Shashi Shekhar - public resume (Credit Risk Strategy)
-% Source of public/resume-shashi-shekhar.pdf. This repository is public:
-% every claim here must also pass content/claims-audit.md. No phone number.
-% Builds with pdfLaTeX (Overleaf) or XeLaTeX/Tectonic.
-%-----------------------------------------------------------------------
+% Shashi Shekhar - public resume. Source of public/resume-shashi-shekhar.pdf.
+% Same text as the resume sent to recruiters (no phone number). Builds with pdfLaTeX or XeLaTeX/Tectonic.
 \documentclass[10pt,a4paper]{article}
 \usepackage{iftex}
 \ifPDFTeX
@@ -37,41 +33,42 @@
 
 {\LARGE\bfseries Shashi Shekhar}\par\vspace{2pt}
 {\large Credit Risk Strategy \& Decision Science \textbar{} SMB Lending}\par\vspace{3pt}
-{\small \href{mailto:s.shashi24@outlook.com}{s.shashi24@outlook.com} \textbar{} \href{https://www.shash-shekhar.com}{shash-shekhar.com} \textbar{} \href{https://www.linkedin.com/in/shashi--shekhar}{linkedin.com/in/shashi-{}-shekhar} \textbar{} Bengaluru, India \textbar{} Open to relocation}\par
+{\small Email: \href{mailto:s.shashi24@outlook.com}{s.shashi24@outlook.com} \textbar{} Website: \href{https://www.shash-shekhar.com}{shash-shekhar.com} \textbar{} \href{https://www.linkedin.com/in/shashi--shekhar}{linkedin.com/in/shashi-{}-shekhar} \textbar{} Bengaluru, India \textbar{} Open to relocation}\par
 \section{Professional Summary}
-Credit risk strategist with 5+ years in lending, now in Global Credit Risk at PayPal on a multi-billion-dollar US and UK SMB lending book. Design credit policy, default definitions, PD models and account-level economics, and take each through second-line (2LoD), Model Risk Management, Legal and Compliance review into the production decision engine.\par
+Credit risk strategist with 5+ years in lending, now in Global Credit Risk at PayPal on a multi-billion-dollar US and UK SMB lending book. Designing credit policy, default definitions, PD models, account-level economics and taking each strategy through second-line (2LoD), Model Risk Management, Legal and Compliance review into the production decision engine.\par
 \section{Skills}
-\textbf{Credit strategy and governance:} Credit policy and cut-off design, swap-set analysis, risk grading, PD calibration, default definition, champion-challenger testing, pricing and line assignment, Open Banking underwriting, credit risk committee governance, 2LoD and MRM review, vendor model oversight\par\vspace{1pt}
-\textbf{Portfolio economics and loss:} Vintage loss (VLR) and gross credit loss (GCL) analysis, account-level P\&L and NPV (CLTV), chain-ladder forecasting, delinquency stress testing, IFRS 9 PD/EAD/LGD, collections early warning\par\vspace{1pt}
-\textbf{Modelling:} Gradient boosting (XGBoost, LightGBM), scorecards, CART, survival analysis (Cox PH), SHAP\par\vspace{1pt}
-\textbf{Data and tools:} Python, SQL, R, PySpark, AWS, Snowflake, Tableau, Power BI\par\vspace{1pt}
+\textbf{Credit strategy and governance:} Credit policy and cut-off design, scorecard development, swap-set analysis, risk grading, PD calibration, default definition, champion-challenger testing, stochastic optimization, pricing and line assignment, Open Banking underwriting, credit risk committee governance, 2LoD and MRM review, vendor model oversight\par\vspace{1pt}
+\textbf{Portfolio economics and loss:} Vintage loss (VLR) and gross credit loss (GCL) analysis, account-level P\&L and NPV (CLTV), chain-ladder forecasting, delinquency stress testing, IFRS 9 PD/EAD/LGD, Early warning system (EWS), Reject Inference \par\vspace{1pt}
+\textbf{Modelling:} Regression, Gradient boosting (XGBoost, LightGBM), CART, survival analysis (Cox PH), SHAP, model monitoring, Deep Learning, Evaluation metrics \par\vspace{1pt}
+\textbf{Data and tools:} Python, SQL, GCP, R, PySpark, AWS, Snowflake, Tableau, Power BI, Agentic AI (Claude, ChatGPT) \par\vspace{1pt}
 \section{Professional Experience}
-\role{Data Scientist, Global Credit Risk}{PayPal, Bengaluru | Nov 2024 -- Present}
-\textit{Credit strategy for a multi-billion-dollar US and UK SMB lending book, accountable to the credit risk committee for early-delinquency and guardrail performance. Every strategy below cleared 2LoD, MRM, Legal and Compliance review.}\par
+\role{Data Scientist, Global Credit Risk Strategy}{PayPal, Bengaluru | Nov 2024 -- Present}
 \begin{itemize}
-  \item Redesigned US post-bureau credit policy on commercial bureau data and recalibrated the PD models behind it. Tested by swap-set analysis against the incumbent strategy, with gross credit loss (GCL) under balance control, then assigned new risk grades. \textbf{Eligibility +3 pp} and more loans booked, with \textbf{portfolio VLR down 200 bps.}
-  \item Replaced a single early-delinquency default flag with a \textbf{multi-horizon default definition} after showing it mislabelled accounts both ways: early delinquents that later cured, and current accounts that deteriorated later. Validated by champion-challenger with PSI monitoring; deployed as the production rule layer for bank-based underwriting, cutting that segment's \textbf{VLR by 250 bps.}
-  \item Built a multi-year \textbf{account-level P\&L (CLTV)} by score band and customer type: chain-ladder loss and behaviour curves carried through fee revenue, credit losses, reserves, funding and acquisition cost to \textbf{NPV and ROI per account,} with delinquency stress testing. Sets score-band cut-offs and guides risk-based pricing and acquisition spend.
+  \item Redesigned US credit policy on internal and bureau data and recalibrated newer version of PD model behind it (KS +7 pp). Tested by swap-set analysis against the incumbent strategy, with gross credit loss (GCL) under balance control, then assigned new risk grades. \textbf{Eligibility +3 pp} and more loans booked, with \textbf{portfolio VLR down 200 bps.}
+  \item Replaced a single early-delinquency default flag with a \textbf{multi-horizon default definition} after showing it mislabelled accounts both ways: early delinquents that later cured and current accounts that deteriorated later. Validated by champion-challenger with PSI monitoring; deployed as the production rule layer for bank-based underwriting, cutting that segment's \textbf{VLR by 250 bps.}
+  \item Built a multi-year \textbf{account-level P\&L (CLTV)} by score band and customer type: chain-ladder loss and behaviour curves carried through fee revenue, credit losses, reserves, funding and acquisition cost to \textbf{NPV and ROI per account,} with delinquency stress testing. Utilised in set score-band cut-offs and to guide risk-based pricing and line strategy.
   \item Launched \textbf{US Open Banking underwriting} for business loans at an \textbf{82\% straight-through rate;} root-caused data-extraction failures and eliminated them within weeks of launch. Designed the approve/decline credit rules for the \textbf{UK Open Banking} business-loan launch.
-  \item Designed the bank-based underwriting decision engine: consolidated redundant legacy rules and combined internal PD models with external bureau scores across bureau, Open Banking and no-document paths, all resolving to pricing and line assignment.
-  \item Run each strategy across its stakeholders: oversee external vendor PD models, align with the internal fraud team, specify rule-engine and process-flow changes for the rules and backend engineering teams, and defend the work with 2LoD, MRM, Legal and Compliance.
-  \item Direct \textbf{2 external consultant data scientists} on strategy optimisation and automation.
+  \item \textbf{AI Automation and Team Management:} Developed an automated portfolio-KPI dashboard driven by \textbf{23 AI agents}. Direct \textbf{2 external consultant data scientists} on strategy optimization and developed portfolio chatbot for leadership.
+  \item \textbf{Stakeholder Management:} Oversee external vendor PD models, develop rules with the internal fraud team and external data reducing credit abuse, partnered with engineering and product teams to streamline application lifetime process-flow.
 \end{itemize}
 \role{Senior Manager, Analytics -- Risk \& Data Science}{Liquiloans, Mumbai | Feb 2024 -- Oct 2024}
 \begin{itemize}
-  \item Led a \textbf{team of 5} (3 full-time, 2 interns) across scorecards, collections and credit strategy.
+  \item \textbf{Team Management:} Led a \textbf{team of 5} data scientists across credit, scorecard and collection strategy.
   \item Built application, behaviour and propensity scorecards with gradient boosting and SHAP: \textbf{approval rate +10 pp} and \textbf{NPA down 50 bps.}
-  \item Built the collections early-warning system, raising \textbf{collection efficiency 30\%;} developed cross-sell and partnership credit strategies from IFRS 9 PD/EAD/LGD loss forecasting.
+  \item Built the collections early-warning system, raising \textbf{collection efficiency 30\%;} developed cross-sell and partnership credit strategies alongwith IFRS 9 PD/EAD/LGD loss forecasting.
+  \item Developed Reject inference based PD model with lift in KS by 15 pp while increasing business growth by 20 million.
 \end{itemize}
 \role{Business Analyst -- Strategy, Growth \& Risk}{Jodo, Bengaluru | Oct 2022 -- Dec 2023}
 \begin{itemize}
-  \item Built the company's first in-house credit risk model, from zero: 40\% faster underwriting turnaround and a newly identified customer segment. Managed 2 interns.
+  \item Developed the company's first in-house credit risk model, from zero: 40\% faster underwriting turnaround and a uplift of 50+ million disbursement though newly identified customer segment. Managed 2 interns for automation and process control.
   \item Built the AWS data warehouse pipeline (Glue, PySpark), cutting data turnaround 40$\times$ and automating 80\% of ad-hoc reporting.
 \end{itemize}
-\role{Data Analyst -- Data Science Consulting}{Accelera Eloquent, New Delhi | Jan 2021 -- Oct 2022}
+\role{Data Analyst -- Growth and Strategy }{Accelera Eloquent, New Delhi | Jan 2021 -- Oct 2022}
 \begin{itemize}
-  \item Built segmentation and NLP models for retail and eCommerce clients (footfall +30\%); a Bayesian A/B testing framework lifted new-product sales 10\%.
+  \item Developed segmentation and NLP models for retail and eCommerce clients (footfall rate +30\%, drop-off rate -30\%); designed a Bayesian A/B testing framework boosting new-product sales by 10\%.
+  \item Reduced customer bounce rate by 2x for an eCommerce client by increasing CTR. Aided marketing and sales teams in targeting strategies; resulting in 20\% increment in new product sales.
 \end{itemize}
 \section{Education}
 \textbf{B.Tech, Electronics \& Communication Engineering}\hfill\textit{IIIT Guwahati, India | 2019}\par
+\textit{Relevant coursework:} Machine Learning and Pattern Recognition, Image Processing, Bio-medical Signal Processing \par
 \end{document}

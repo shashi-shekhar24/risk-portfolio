@@ -8,6 +8,7 @@ import {
   principles,
   experience,
   education,
+  recommendations,
   type CaseStudy,
 } from '@/content/site';
 
@@ -237,6 +238,55 @@ function Approach() {
   );
 }
 
+function Recommendations() {
+  return (
+    <section id="recommendations" aria-labelledby="recs-h" className="bg-bgalt border-y border-border scroll-mt-28 md:scroll-mt-14">
+      <div className={`${wrap} py-14 md:py-24`}>
+        <p className={`${eyebrow} mb-3`}>Recommendations</p>
+        <h2 id="recs-h" className={`${h2} mb-9`}>
+          From people I have worked with.
+        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {recommendations.map(r => (
+            <figure key={r.name} className="flex flex-col rounded-xl bg-surface border border-border p-6 md:p-8">
+              <span aria-hidden="true" className="font-serif text-[3rem] leading-none text-accent/30 -mb-3">
+                “
+              </span>
+              <blockquote className="space-y-3 flex-1">
+                {r.paragraphs.map(t => (
+                  <p key={t} className="text-[0.95rem] leading-[1.75] text-ink2">
+                    {t}
+                  </p>
+                ))}
+              </blockquote>
+              <figcaption className="mt-6 pt-5 border-t border-border">
+                <p className="text-[0.95rem] font-semibold text-ink">{r.name}</p>
+                <p className="text-[0.85rem] text-ink2">{r.relation}</p>
+                <p className="text-[0.85rem] text-ink3">
+                  {r.now} · {r.date}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-6 text-[0.85rem] text-ink3">
+          Quoted word for word from{' '}
+          <TrackedLink
+            href={site.linkedin}
+            event={EV.LINKEDIN_CLICKED}
+            data={{ source: 'recommendations' }}
+            external
+            className="text-accent underline underline-offset-2 hover:text-ink"
+          >
+            my LinkedIn profile
+          </TrackedLink>
+          .
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function Experience() {
   return (
     <section id="experience" aria-labelledby="exp-h" className="bg-bg scroll-mt-28 md:scroll-mt-14">
@@ -341,6 +391,7 @@ export default function Page() {
         <Work />
         <Approach />
         <Experience />
+        <Recommendations />
         <Contact />
       </main>
       <footer className="py-6 border-t border-border bg-bgalt">

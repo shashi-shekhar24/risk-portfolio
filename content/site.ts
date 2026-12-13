@@ -211,13 +211,13 @@ export const principles = [
 export const experience = [
   {
     period: 'Nov 2024 – Present',
-    title: 'Data Scientist, Global Credit Risk',
+    title: 'Data Scientist, Global Credit Risk Strategy',
     company: 'PayPal',
     place: 'Bengaluru',
     lines: [
       'Credit policy, default definitions, PD calibration and account-level economics for a multi-billion-dollar US and UK small-business lending book, accountable to the credit risk committee for early-delinquency and guardrail performance.',
-      'Run each strategy across its stakeholders: oversee external vendor PD models, align with the internal fraud team, specify rule-engine and process-flow changes for the rules and backend engineering teams, and defend the work through second-line risk, model risk management, legal and compliance review.',
-      'Direct 2 external consultant data scientists on strategy optimisation and automation.',
+      'Run each strategy across its stakeholders: oversee external vendor PD models, develop rules with the internal fraud team to reduce credit abuse, partner with engineering and product on the application process flow, and defend the work through second-line risk, model risk management, legal and compliance review.',
+      'Built an automated portfolio-KPI dashboard driven by 23 AI agents and a portfolio chatbot for leadership. Direct 2 external consultant data scientists on strategy optimisation.',
     ],
   },
   {
@@ -226,9 +226,10 @@ export const experience = [
     company: 'Liquiloans',
     place: 'Mumbai',
     lines: [
-      'Led a team of 5 (3 full-time, 2 interns).',
+      'Led a team of 5 data scientists across credit, scorecard and collection strategy.',
       'Built application, behaviour and propensity scorecards: approval rate up 10 pp and non-performing assets down 50 bps.',
-      'Built the early-warning system for collections, raising collection efficiency 30%.',
+      'Built the collections early-warning system, raising collection efficiency 30%, and developed cross-sell and partnership credit strategies with IFRS 9 loss forecasting.',
+      'Developed a reject-inference PD model: KS up 15 pp, with business growth of 20 million.',
     ],
   },
   {
@@ -237,16 +238,42 @@ export const experience = [
     company: 'Jodo',
     place: 'Bengaluru',
     lines: [
-      'Built the company’s first in-house credit risk model, from zero, cutting underwriting turnaround 40%. Built the data warehouse pipeline that automated 80% of ad-hoc reporting. Managed 2 interns.',
+      'Built the company’s first in-house credit risk model from zero: underwriting 40% faster, and 50+ million in added disbursement from a newly identified customer segment. Managed 2 interns.',
+      'Built the AWS data warehouse pipeline, cutting data turnaround 40× and automating 80% of ad-hoc reporting.',
     ],
   },
   {
     period: 'Jan 2021 – Oct 2022',
-    title: 'Data Analyst, Data Science Consulting',
+    title: 'Data Analyst, Growth and Strategy',
     company: 'Accelera Eloquent',
     place: 'New Delhi',
     lines: [
-      'Segmentation and language models for retail and eCommerce clients. A Bayesian A/B testing framework lifted new-product sales 10%.',
+      'Segmentation and NLP models for retail and eCommerce clients: footfall up 30%, drop-off down 30%. A Bayesian A/B testing framework lifted new-product sales 10%.',
+      'Halved bounce rate for an eCommerce client by raising click-through; targeting strategies for marketing and sales lifted new-product sales 20%.',
+    ],
+  },
+];
+
+/** LinkedIn recommendations, quoted word for word. */
+export const recommendations = [
+  {
+    name: 'Neeket Agarwal',
+    relation: 'Managed me directly at Liquiloans',
+    now: 'Now Vice President, A.K. Group',
+    date: 'July 2025',
+    paragraphs: [
+      'I had the pleasure of working with Shashi during his time at Liquiloans. He was dependable, took complete ownership of his work, and brought real impact by using ML insights to boost our approval and decision rates. He managed his small team well, delivered consistently, and was always willing to help others through technical challenges. He’s got a great mix of technical skills and leadership, and I would be happy to have him in my team in future.',
+    ],
+  },
+  {
+    name: 'Russi Chatterjee',
+    relation: 'Mentor and collaborator at Jodo',
+    now: 'Now Engineering Manager, Google',
+    date: 'May 2024',
+    paragraphs: [
+      'I had the pleasure of working with Shashi at Jodo, during his time as an analyst.',
+      'I was consistently impressed by his strong work ethic and ability to take on complex challenges, especially when it came to our data infrastructure. Shashi was always eager to learn, diving deep into research to make sure he truly understood the ins and outs of the project.',
+      'I know he’ll continue to be a valuable asset to any team lucky enough to have him.',
     ],
   },
 ];
