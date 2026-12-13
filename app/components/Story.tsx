@@ -12,7 +12,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  *
  *  [data-split]       name: words rise out of a mask on load
  *  [data-words]       statement: words brighten as the section is scrolled through
- *  [data-scene]       chapter: photo eases in while [data-scene-copy] rises over it
  *  [data-parallax]    small vertical drift tied to scroll
  *  [data-timeline]    experience: a rule fills with scroll progress
  *  [data-reveal]      fade-up once when entering the viewport
@@ -25,7 +24,7 @@ export default function Story() {
     const root = document.documentElement;
     const restore: Array<() => void> = [];
 
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9, anchors: { offset: -72 } });
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 1, anchors: { offset: -96 } });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -70,18 +69,6 @@ export default function Story() {
         );
       });
 
-      // Chapters: while the photo holds (CSS sticky), it settles from a slight zoom and the title rises over it.
-      document.querySelectorAll<HTMLElement>('[data-scene]').forEach(scene => {
-        const media = scene.querySelector('[data-scene-media]');
-        const copy = scene.querySelectorAll('[data-scene-copy] > *');
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: scene, start: 'top 70%', end: 'bottom bottom', scrub: 1 },
-        });
-        if (media) tl.fromTo(media, { scale: 1.14 }, { scale: 1, ease: 'none' }, 0);
-        
-        tl.fromTo(copy, { y: 48, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', stagger: 0.12 }, 0.15);
-      });
-
       document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el => {
         const speed = Number(el.dataset.parallax || -0.12);
         gsap.to(el, {
@@ -103,13 +90,13 @@ export default function Story() {
       });
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => {
-        gsap.fromTo(el, { y: 36, opacity: 0 }, {
+        gsap.fromTo(el, { y: 24, opacity: 0 }, {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.7,
           ease: 'power3.out',
           delay: Number(el.dataset.revealDelay || 0),
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 94%', once: true },
         });
       });
     });

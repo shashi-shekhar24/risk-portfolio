@@ -10,7 +10,6 @@ import {
   experience,
   education,
   recommendations,
-  imageCredits,
   type CaseStudy,
 } from '@/content/site';
 
@@ -209,51 +208,37 @@ function Hiring() {
   );
 }
 
-/** One case study: a photograph that holds while its title rises, then the detail panel slides over it. */
+/** One case study: a full-width colour chapter that opens on its title and headline figures. */
 function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) {
   return (
-    <article id={cs.id} aria-labelledby={`${cs.id}-h`} className={anchor}>
-      <div data-scene className="relative h-[135svh] md:h-[175svh]">
-        <div data-scene-sticky className="sticky top-0 h-[100svh] overflow-hidden bg-night">
-          <img
-            data-scene-media
-            src={`${cs.image.base}-1600.jpg`}
-            srcSet={`${cs.image.base}-1600.jpg 1600w, ${cs.image.base}-2880.jpg 2880w`}
-            sizes="100vw"
-            width={2880}
-            height={1800}
-            alt={cs.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          {/* A scrim from the bottom keeps the chapter title readable over any photograph. */}
-          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,theme(colors.night/95%)_0%,theme(colors.night/86%)_52%,theme(colors.night/0%)_82%),linear-gradient(to_right,theme(colors.night/70%)_0%,theme(colors.night/0%)_62%)]" />
-          <div data-scene-copy className={`${wrap} absolute inset-x-0 bottom-0 pb-12 md:pb-20 text-paper`}>
-            <p className="text-[0.92rem] font-medium text-paper">
-              {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
-            </p>
-            <h3 id={`${cs.id}-h`} className={`${display} font-bold leading-[0.95] text-[clamp(2.4rem,6vw,5.6rem)] mt-4 max-w-[14ch]`}>
-              {cs.title}
-            </h3>
-            {cs.figures ? (
-              <dl className="mt-8 md:mt-10 flex flex-wrap gap-x-12 gap-y-6">
-                {cs.figures.map(f => (
-                  <div key={f.n} className="flex flex-col-reverse">
-                    <dt className="mt-2 text-[0.92rem] leading-[1.4] text-paper max-w-[22ch]">{f.d}</dt>
-                    <dd className={`${display} font-bold leading-none text-[clamp(2.5rem,5vw,4.4rem)] whitespace-nowrap`}>{f.n}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="mt-7 text-[1.1rem] md:text-[1.25rem] leading-[1.5] font-medium text-paper max-w-[44ch]">{cs.outcome}</p>
-            )}
-          </div>
-        </div>
-      </div>
+    <article
+      id={cs.id}
+      aria-labelledby={`${cs.id}-h`}
+      className={`${chapterColours[(n - 1) % chapterColours.length]} text-ink ${anchor}`}
+    >
+      <div className={`${wrap} pt-20 pb-16 md:pt-28 md:pb-24`}>
+        <header data-reveal>
+          <p className="text-[0.92rem] font-medium text-inkSoft">
+            {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
+          </p>
+          <h3 id={`${cs.id}-h`} className={`${display} font-bold leading-[0.95] text-[clamp(2.4rem,6.4vw,6rem)] mt-4 max-w-[16ch]`}>
+            {cs.title}
+          </h3>
+          {cs.figures ? (
+            <dl className="mt-10 md:mt-12 flex flex-wrap gap-x-14 gap-y-7">
+              {cs.figures.map(f => (
+                <div key={f.n} className="flex flex-col-reverse">
+                  <dt className="mt-2 text-[0.95rem] leading-[1.4] text-inkSoft max-w-[22ch]">{f.d}</dt>
+                  <dd className={`${display} font-bold leading-none text-[clamp(2.6rem,5.4vw,4.8rem)] whitespace-nowrap`}>{f.n}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="mt-8 text-[1.1rem] md:text-[1.25rem] leading-[1.5] font-medium max-w-[44ch]">{cs.outcome}</p>
+          )}
+        </header>
 
-      <div className={`${chapterColours[(n - 1) % chapterColours.length]} text-ink relative z-10`}>
-        <div className={`${wrap} py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10`}>
+        <div className="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10">
           <dl className="lg:col-span-7 border-t border-ink/25" data-reveal>
             {cs.rows.map(r => (
               <div key={r.label} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-5 border-b border-ink/25">
@@ -468,24 +453,9 @@ function Contact() {
 function Footer() {
   return (
     <footer className="bg-night text-paperMuted">
-      <div className={`${wrap} py-10 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 text-[0.88rem]`}>
-        <div className="lg:col-span-4">
-          <p className="text-paper">© 2026 {site.name}</p>
-          <p>{site.role}</p>
-        </div>
-        <div className="lg:col-span-8">
-          <p className="text-paper mb-2">Photographs</p>
-          <ul className="space-y-1" role="list">
-            {imageCredits.map(c => (
-              <li key={c.page}>
-                <a href={c.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-paper/30 hover:text-paper">
-                  {c.title.replace(/\.(jpe?g|png)$/i, '')}
-                </a>{' '}
-                by {c.artist}, {c.license}. Cropped.
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className={`${wrap} py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.88rem]`}>
+        <p>© 2026 {site.name}</p>
+        <p>{site.role}</p>
       </div>
     </footer>
   );

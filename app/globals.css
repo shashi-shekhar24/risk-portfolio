@@ -49,15 +49,6 @@
   transform: translateY(105%);
 }
 
-/* Chapter scenes: the photo holds with CSS sticky while the chapter is scrolled through. */
-[data-scene-media] {
-  transform-origin: 50% 60%;
-  will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* No holds: each chapter photo becomes an ordinary section. */
-  [data-scene] { height: auto !important; }
-  [data-scene-sticky] { position: relative !important; height: 85svh !important; }
 }
