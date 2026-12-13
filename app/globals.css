@@ -13,18 +13,23 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  dd {
     font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: #e8572a;
-    color: #141311;
+    background: theme('colors.signal');
+    color: theme('colors.ink');
   }
 
-  /* currentColor keeps focus visible on dark, warm-white and coloured chapters alike. */
+  /* Two-tone ring: a dark band against the element, a light band outside it. One of the two
+     always contrasts with whatever sits behind, including filled buttons and photographs. */
   *:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+    outline: 2px solid theme('colors.paper');
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px theme('colors.night');
   }
 }
 

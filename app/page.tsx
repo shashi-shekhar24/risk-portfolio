@@ -228,9 +228,9 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
             className="absolute inset-0 h-full w-full object-cover"
           />
           {/* A scrim from the bottom keeps the chapter title readable over any photograph. */}
-          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,17,16,0.92)_0%,rgba(18,17,16,0.55)_32%,rgba(18,17,16,0)_62%),linear-gradient(to_right,rgba(18,17,16,0.55)_0%,rgba(18,17,16,0)_55%)]" />
+          <div data-scene-shade aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,theme(colors.night/95%)_0%,theme(colors.night/86%)_52%,theme(colors.night/0%)_82%),linear-gradient(to_right,theme(colors.night/70%)_0%,theme(colors.night/0%)_62%)]" />
           <div data-scene-copy className={`${wrap} absolute inset-x-0 bottom-0 pb-12 md:pb-20 text-paper`}>
-            <p className="text-[0.92rem] font-medium text-paper/80">
+            <p className="text-[0.92rem] font-medium text-paper">
               {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')} · {cs.context}
             </p>
             <h3 id={`${cs.id}-h`} className={`${display} font-bold leading-[0.95] text-[clamp(2.4rem,6vw,5.6rem)] mt-4 max-w-[14ch]`}>
@@ -240,7 +240,7 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
               <dl className="mt-8 md:mt-10 flex flex-wrap gap-x-12 gap-y-6">
                 {cs.figures.map(f => (
                   <div key={f.n} className="flex flex-col-reverse">
-                    <dt className="mt-2 text-[0.92rem] leading-[1.4] text-paper/80 max-w-[22ch]">{f.d}</dt>
+                    <dt className="mt-2 text-[0.92rem] leading-[1.4] text-paper max-w-[22ch]">{f.d}</dt>
                     <dd className={`${display} font-bold leading-none text-[clamp(2.5rem,5vw,4.4rem)] whitespace-nowrap`}>{f.n}</dd>
                   </div>
                 ))}
@@ -254,7 +254,15 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
 
       <div className={`${chapterColours[(n - 1) % chapterColours.length]} text-ink relative z-10`}>
         <div className={`${wrap} py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-10`}>
-          <figure className="lg:col-span-4 order-2 lg:order-1" data-reveal>
+          <dl className="lg:col-span-7 border-t border-ink/25" data-reveal>
+            {cs.rows.map(r => (
+              <div key={r.label} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-5 border-b border-ink/25">
+                <dt className="text-[0.98rem] font-semibold">{r.label}</dt>
+                <dd className="text-[1rem] leading-[1.7] text-inkSoft">{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <figure className="lg:col-start-9 lg:col-span-4" data-reveal>
             <figcaption className="text-[0.98rem] font-semibold mb-4">{cs.flowLabel}</figcaption>
             <ol className="space-y-4" role="list">
               {cs.flow.map((s, i) => (
@@ -270,14 +278,6 @@ function Chapter({ cs, n, total }: { cs: CaseStudy; n: number; total: number }) 
               ))}
             </ol>
           </figure>
-          <dl className="lg:col-start-6 lg:col-span-7 order-1 lg:order-2 border-t border-ink/25" data-reveal>
-            {cs.rows.map(r => (
-              <div key={r.label} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr] gap-1 sm:gap-6 py-5 border-b border-ink/25">
-                <dt className="text-[0.98rem] font-semibold">{r.label}</dt>
-                <dd className="text-[1rem] leading-[1.7] text-inkSoft">{r.text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </article>

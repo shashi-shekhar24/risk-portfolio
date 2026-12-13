@@ -74,12 +74,11 @@ export default function Story() {
       document.querySelectorAll<HTMLElement>('[data-scene]').forEach(scene => {
         const media = scene.querySelector('[data-scene-media]');
         const copy = scene.querySelectorAll('[data-scene-copy] > *');
-        const shade = scene.querySelector('[data-scene-shade]');
         const tl = gsap.timeline({
           scrollTrigger: { trigger: scene, start: 'top 70%', end: 'bottom bottom', scrub: 1 },
         });
         if (media) tl.fromTo(media, { scale: 1.14 }, { scale: 1, ease: 'none' }, 0);
-        if (shade) tl.fromTo(shade, { opacity: 0.45 }, { opacity: 1, ease: 'none' }, 0);
+        
         tl.fromTo(copy, { y: 48, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', stagger: 0.12 }, 0.15);
       });
 
